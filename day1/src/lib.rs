@@ -1,12 +1,13 @@
 use std::collections::HashMap;
 
 // Algorithm for day1 task 1. Finds the three most common numbers in given vector
+#[must_use]
 pub fn day1_task1_find_most_common_ids(numbers: &Vec<u32>) -> Vec<u32> {
     let mut map = HashMap::<u32, u32>::new();
-    numbers.iter().for_each(|&number| {
+    for &number in numbers {
         let count = *map.entry(number).or_default();
         map.insert(number, count + 1);
-    });
+    }
     let mut entries: Vec<_> = map.iter().collect();
     entries.sort_by(|a, b| b.1.cmp(a.1));
     entries
@@ -17,12 +18,13 @@ pub fn day1_task1_find_most_common_ids(numbers: &Vec<u32>) -> Vec<u32> {
 }
 
 // Algorithm for day1 task 2. Finds the three least  common numbers in given vector
+#[must_use]
 pub fn day1_task2_find_least_common_ids(numbers: &Vec<u32>) -> Vec<u32> {
     let mut map = HashMap::<u32, u32>::new();
-    numbers.iter().for_each(|&number| {
+    for &number in numbers {
         let count = *map.entry(number).or_default();
         map.insert(number, count + 1);
-    });
+    }
     let mut entries: Vec<_> = map.iter().collect();
     entries.sort_by(|a, b| a.1.cmp(b.1));
     entries
