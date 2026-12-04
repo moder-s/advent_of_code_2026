@@ -62,7 +62,7 @@ pub fn day3_task2_find_number_off_squares(grid: &Grid) -> u32 {
         let row = top_left_index / grid.column_count;
         let colum = top_left_index % grid.column_count;
         let mut offset = 1usize;
-        while offset + row < grid.row_count && offset < grid.row_count {
+        while offset + row < grid.row_count {
             for rotation in 0..offset {
                 if colum < rotation {
                     break; // bottom left will go outside the grid
@@ -75,16 +75,20 @@ pub fn day3_task2_find_number_off_squares(grid: &Grid) -> u32 {
                 }
                 let top_right_index =
                     ((row + rotation) * grid.column_count) + (colum + offset - rotation);
+                if !grid.is_tree(top_right_index) {
+                    continue;
+                }
                 let bottom_right_index =
                     ((row + offset) * grid.column_count) + (colum + offset - (2 * rotation));
+                if !grid.is_tree(bottom_right_index) {
+                    continue;
+                }
                 let bottom_left_index =
                     ((row + offset - rotation) * grid.column_count) + (colum - rotation);
-                if grid.is_tree(top_right_index)
-                    && grid.is_tree(bottom_right_index)
-                    && grid.is_tree(bottom_left_index)
-                {
-                    count += 1;
+                if !grid.is_tree(bottom_left_index) {
+                    continue;
                 }
+                count += 1;
             }
             offset += 1;
         }
@@ -100,7 +104,8 @@ pub fn create_grid_from_input(input: &str) -> Grid {
     let grid = input
         .lines()
         .flat_map(|line| line.chars())
-        .map(|c| match c {
+        .enumerate()
+        .map(|c| match c.1 {
             '#' => GridType::Tree,
             _ => GridType::Empty,
         })
