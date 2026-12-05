@@ -5,11 +5,11 @@ fn main() {
     println!("Solving input for day 4 task 1");
     let result = content
         .lines()
-        .map(|line| day4_task1_find_shortest_pattern(&line))
+        .map(day4_task1_find_shortest_pattern)
         .sum::<usize>();
     println!("Found {result} instructions");
     println!("Solving input for day 4 task 1");
-    let input = content.replace("\n", ""); // Just no new lines
+    let input = content.replace('\n', ""); // Just no new lines
     let result = day4_task1_find_shortest_pattern(&input);
     println!("Found {result} instructions");
 }

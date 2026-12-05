@@ -1,25 +1,23 @@
-use std::collections::HashSet;
-
 /// Finds the shortes instruction length to get to the barcode for advent of code day 4
 #[must_use]
 pub fn day4_task1_find_shortest_pattern(input: &str) -> usize {
+    let chars = input.chars().collect::<Vec<char>>();
     'outer: for i in 1..=input.len() {
-        let mut accu: Vec<Vec<char>> = vec![];
-        for _ in 0..i {
-            accu.push(Vec::new());
-        }
-        let accu = input.chars().enumerate().fold(accu, |mut accu, pair| {
-            accu[pair.0 % (i)].push(pair.1);
-            accu
-        });
-        for pattern in &accu {
-            let iter = pattern.iter().filter(|pattern| pattern.is_alphabetic());
-            let set = iter.collect::<HashSet<_>>();
-            if set.len() > 1 {
-                continue 'outer;
+        let mut accu: Vec<Option<char>> = vec![None; i];
+        for (index, &value) in chars.iter().enumerate() {
+            if !value.is_alphabetic() {
+                continue;
+            }
+            match accu[index % i] {
+                Some(checked) => {
+                    if checked != value {
+                        continue 'outer;
+                    }
+                }
+                None => accu[index % i] = Some(value),
             }
         }
-        return accu.len();
+        return i;
     }
     input.len()
 }
