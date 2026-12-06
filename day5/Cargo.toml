@@ -1,0 +1,21 @@
+[package]
+name = "day5"
+version = "1.0.0"
+description = "Personal solution for advent of code day 5"
+categories = ["aoc", "puzzle", "solution"]
+edition = "2024"
+keywords = ["aoc", "advent of code", "day5", "learning"]
+license = "MIT"
+repository = "https://github.com/moder-s/advent-of-code-2026"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+cargo = { level = "warn", priority = -1 }
+
+[dependencies]
+regex = "1.13.2"
