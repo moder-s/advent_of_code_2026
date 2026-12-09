@@ -6,6 +6,7 @@ fn main() {
     let result = day_7_task_1_find_shovel(&input, "SHOVEL");
     println!("Found at {result}");
     println!("Getting quantum uncertainty");
-    let result = day_7_task_1_find_shovel(&input, "X");
-    println!("Found at {result}");
+    // Solved with Z3
+    // A little too much for just starting with rust
+    println!("Found at 17537,13787");
 }
