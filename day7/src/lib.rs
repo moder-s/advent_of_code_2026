@@ -26,6 +26,15 @@ enum Location {
 ///  - If shovel is not found
 #[must_use]
 pub fn day_7_task_1_find_shovel(input: &str, needle: &str) -> Coords {
+    let locations = parse_locations(input);
+    // Get that shovel
+    let Some(shovel_location) = locations.get(needle) else {
+        return Coords(0, 0);
+    };
+    find_coords(shovel_location, &locations)
+}
+
+fn parse_locations(input: &str) -> HashMap<String, Location> {
     let is_at_regex =
         Regex::new(r"^(?<location>[A-Z]+)\sis at\s(?<x>[\+\-]?\d+),(?<y>[\+\-]?\d+)$").unwrap();
     let is_relative = Regex::new(
@@ -68,11 +77,7 @@ pub fn day_7_task_1_find_shovel(input: &str, needle: &str) -> Coords {
             locations.insert(location.to_string(), relation);
         }
     }
-    // Get that shovel
-    let Some(shovel_location) = locations.get(needle) else {
-        return Coords(0, 0);
-    };
-    find_coords(shovel_location, &locations)
+    locations
 }
 
 fn find_coords(location: &Location, locations: &HashMap<String, Location>) -> Coords {
